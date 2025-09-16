@@ -2264,8 +2264,9 @@ class BaseSchedulerSolver(SceneGraphSolver, BaseMixin):
 
                 elif scene == Scene.CLUE_SUMMARY:
                     logger.info("CLUE_SUMMARY")
+                    self.back()                
+                elif scene == Scene.INFRA_ARRANGE_ORDER:
                     self.back()
-
                 elif scene in self.waiting_scene:
                     logger.info("waiting_scene")
                     self.waiting_solver()

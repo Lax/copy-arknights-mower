@@ -111,6 +111,11 @@ class Recognizer:
         logger.debug(result)
         return result < 0.1
 
+    def screencap_fn(self):
+        if self._screencap is None:
+            self.start()
+        return self._screencap, self._img, self._gray
+
     def check_current_focus(self):
         if self.device.check_current_focus():
             self.update()
@@ -710,7 +715,6 @@ class Recognizer:
             "12cadpa": (1810, 21),
             "arrange_confirm": (963, 969),
             "arrange_order_options": (1652, 23),
-            "arrange_order_options_scene": (369, 199),
             "clue": (1751, 900),
             "clue/daily": (526, 623),
             "clue/filter_all": (1297, 99),
@@ -897,6 +901,7 @@ class Recognizer:
             "riic/orundum": ((1500, 320), (1800, 550)),
             "riic/trade": ((1320, 250), (1600, 500)),
             "upgrade": (997, 501),
+            "arrange_order_options_scene": (216, 123),
         }
 
         if res in template_matching:

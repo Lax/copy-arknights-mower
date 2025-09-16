@@ -87,7 +87,7 @@ class Device:
                         D / 1000,
                         fall=idx == 0,
                         lift=idx == total - 1,
-                        interval=up_wait / 1000 if idx == total - 1 else 0,
+                        up_wait=up_wait / 1000 if idx == total - 1 else 0,
                     )
             elif self.maatouch:
                 self.maatouch.swipe(
